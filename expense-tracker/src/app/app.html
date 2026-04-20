@@ -1,0 +1,25 @@
+<div class="container">
+  <h1>Expense Tracker</h1>
+
+  <!-- Tab Navigation -->
+  <nav style="margin-bottom: 20px;">
+    <button (click)="activeTab = 'dashboard'" [style.font-weight]="activeTab === 'dashboard' ? 'bold' : 'normal'">Dashboard</button>
+    <button (click)="activeTab = 'add'" [style.font-weight]="activeTab === 'add' ? 'bold' : 'normal'">Add Expense</button>
+    <button (click)="activeTab = 'history'" [style.font-weight]="activeTab === 'history' ? 'bold' : 'normal'">History</button>
+  </nav>
+
+  <!-- Tab Content -->
+  <div class="content">
+    @if (activeTab === 'dashboard') {
+      <app-dashboard></app-dashboard>
+    }
+
+    @if (activeTab === 'add') {
+      <app-expense-form></app-expense-form>
+    }
+
+    @if (activeTab === 'history') {
+      <app-expense-history></app-expense-history>
+    }
+  </div>
+</div>

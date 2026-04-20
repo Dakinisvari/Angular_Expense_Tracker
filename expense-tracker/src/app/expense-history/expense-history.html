@@ -1,0 +1,22 @@
+<div class="history-card">
+  <div class="history-header">
+    <h3> History</h3>
+    <button class="reset-btn" (click)="expenseService.resetAll()">Reset All</button>
+  </div>
+
+  <div class="list-container">
+    @for (exp of expenseService.expenses(); track $index) {
+      <div class="history-item">
+        <div class="item-info">
+          <span class="item-desc">{{ exp.desc }}</span>
+          <span class="item-amt">₹{{ exp.amt }}</span>
+        </div>
+        <button class="delete-btn" (click)="expenseService.deleteExpense($index)">
+          ✕
+        </button>
+      </div>
+    } @empty {
+      <p class="empty-msg">No transactions recorded yet.</p>
+    }
+  </div>
+</div>

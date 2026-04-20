@@ -1,0 +1,19 @@
+<div class="input-card">
+  <h3 class="title">Log Expense</h3>
+  
+  <div class="form-body">
+    <div class="input-group">
+      <label>Category</label>
+      <input [(ngModel)]="desc" placeholder="e.g. Groceries, Rent" />
+    </div>
+
+    <div class="input-group">
+      <label>Amount (₹)</label>
+      <input [(ngModel)]="amt" type="number" placeholder="Enter amount" />
+    </div>
+
+    <button class="add-btn" (click)="save()">
+      Save Expense
+    </button>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="card shadow-sm">
+  <div class="card-body text-center">
+    <h5 class="text-muted mb-3">Monthly Budget Tracker</h5>
+    
+    <!-- Big Main Figure -->
+    <h2 class="display-4 fw-bold" [style.color]="expenseService.isOverBudget() ? '#dc3545' : '#198754'">
+      ₹{{ expenseService.budget() - expenseService.totalSpent() }}
+    </h2>
+    <p class="text-secondary">Remaining Balance</p>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar" 
+           [style.width.%]="getPercent()" 
+           [style.background-color]="expenseService.isOverBudget() ? '#dc3545' : '#198754'">
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-3 small text-muted">
+      <span>Spent: ₹{{ expenseService.totalSpent() }}</span>
+      <span>Budget: ₹{{ expenseService.budget() }}</span>
+    </div>
+
+    @if (expenseService.isOverBudget()) {
+      <div class="alert alert-danger mt-3 py-2">⚠️ You have exceeded your budget!</div>
+    }
+  </div>
+</div>
